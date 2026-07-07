@@ -4,29 +4,21 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-# ----------------------------
-# Load Dataset
-# ----------------------------
+
 
 movies = pd.read_csv("movies.csv")
 
-# ----------------------------
-# TF-IDF Vectorization
-# ----------------------------
+
 
 tfidf = TfidfVectorizer(stop_words="english")
 
 tfidf_matrix = tfidf.fit_transform(movies["description"])
 
-# ----------------------------
-# Cosine Similarity Matrix
-# ----------------------------
+
 
 similarity = cosine_similarity(tfidf_matrix)
 
-# ----------------------------
-# Recommendation Function
-# ----------------------------
+
 
 def recommend(movie_name):
 
@@ -53,9 +45,7 @@ def recommend(movie_name):
 
     return recommendations
 
-# ----------------------------
-# Streamlit UI
-# ----------------------------
+
 
 st.title("Movie Recommendation System")
 
